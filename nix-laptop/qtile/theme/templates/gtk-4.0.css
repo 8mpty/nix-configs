@@ -1,0 +1,183 @@
+/* Widget rules for the generated GTK 4 / libadwaita theme.
+ *
+ * `custom/gtk_theme.py` copies this file verbatim into ~/.config/gtk-4.0/gtk.css,
+ * directly below a generated block of `@define-color` lines.  Edit *this* file
+ * and re-run the generator; the gtk.css it writes is overwritten every time.
+ *
+ * libadwaita apps ignore gtk-theme-name but always load this file, so recolouring
+ * here is the supported route.  Plain GTK 4 apps such as pavucontrol are only
+ * partly libadwaita-less: they still honour gtk-theme-name, which is why
+ * gtk-application-prefer-dark-theme matters for them too.  Every colour
+ * reference is one of the generated named colours, so the whole file re-themes
+ * with the palettes in the themes directory.
+ *
+ * Note: a comment here must never contain a nested comment opener (a slash
+ * followed by an asterisk).  GTK treats that as a parse error and stops reading
+ * the file, which silently drops every rule below it.
+ */
+
+window, .background {
+  background-color: @window_bg_color;
+  color: @window_fg_color;
+}
+
+/* Header bars and title bars */
+headerbar, .titlebar {
+  background-image: none;
+  background-color: @headerbar_bg_color;
+  border-bottom-color: @headerbar_border_color;
+  box-shadow: none;
+  color: @headerbar_fg_color;
+  text-shadow: none;
+}
+
+headerbar:backdrop, .titlebar:backdrop { background-color: @headerbar_backdrop_color; }
+
+headerbar button, headerbar entry, headerbar spinbutton, headerbar switch {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+/* Buttons */
+button {
+  background-image: none;
+  background-color: @button_bg;
+  border: 1px solid @borders;
+  border-radius: 6px;
+  box-shadow: none;
+  color: @window_fg_color;
+  text-shadow: none;
+}
+
+button:hover { background-color: @hover_bg; }
+button:active, button:checked { background-color: @checked_bg; color: @checked_fg; }
+button:disabled {
+  background-color: @insensitive_bg_color;
+  border-color: alpha(@borders, 0.5);
+  color: @insensitive_fg_color;
+}
+button:focus, button:focus-visible { outline-color: @accent_color; }
+button.flat { background-color: transparent; border-color: transparent; }
+button.flat:hover { background-color: @hover_bg; }
+button.suggested-action { background-color: @accent_bg_color; border-color: transparent; color: @accent_fg_color; }
+button.suggested-action:hover { background-color: @accent_hover; }
+button.suggested-action:active { background-color: @accent_active; }
+button.destructive-action { background-color: @destructive_bg_color; border-color: transparent; color: @destructive_fg_color; }
+button.destructive-action:hover { background-color: @destructive_hover; }
+
+/* Entries and spin buttons */
+entry, spinbutton, .entry, searchentry {
+  background-image: none;
+  background-color: @text_view_bg;
+  border: 1px solid @borders;
+  border-radius: 6px;
+  box-shadow: none;
+  color: @window_fg_color;
+}
+
+entry:focus, entry:focus-within, searchentry:focus-within { border-color: @accent_color; }
+entry:disabled { background-color: @insensitive_base_color; color: @insensitive_fg_color; }
+entry selection, textview > text selection { background-color: @accent_bg_color; color: @accent_fg_color; }
+
+/* Views, lists and grids */
+textview, textview > text, .view, listview, gridview, columnview, .navigation-sidebar {
+  background-color: @view_bg_color;
+  color: @view_fg_color;
+}
+
+listview > row:selected, gridview > child:selected, columnview > row:selected,
+row:selected, .view:selected, .navigation-sidebar > row:selected {
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
+}
+
+listview > row:hover, columnview > row:hover, row:hover, .navigation-sidebar > row:hover {
+  background-color: alpha(@window_fg_color, 0.05);
+}
+
+/* List boxes, scroll areas and notebook pages.  Plain GTK 4 apps (pavucontrol
+ * and friends, which use gtkmm4 without libadwaita) build their content out of
+ * these rather than out of the .view class, so they need naming explicitly. */
+listbox { background-color: @view_bg_color; color: @view_fg_color; }
+listbox > row:hover { background-color: alpha(@window_fg_color, 0.05); }
+listbox > row:selected { background-color: @accent_bg_color; color: @accent_fg_color; }
+scrolledwindow > viewport { background-color: @view_bg_color; }
+notebook > stack { background-color: @view_bg_color; }
+frame > border { border-color: @borders; }
+
+/* Cards, dialogs and popovers */
+.card {
+  background-color: @card_bg_color;
+  box-shadow: 0 1px 2px @card_shade_color;
+  color: @card_fg_color;
+}
+.dialog, dialog, window.dialog { background-color: @dialog_bg_color; color: @dialog_fg_color; }
+popover, popover.background, popover.menu, popover > contents, popover.background > contents {
+  background-color: @popover_bg_color;
+  border: 1px solid @borders;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px @shade_color;
+  color: @popover_fg_color;
+}
+popover.menu > contents > listview > row:hover { background-color: @hover_bg; }
+
+/* Sidebars */
+.navigation-sidebar, .sidebar, .sidebar-pane {
+  background-color: @sidebar_bg_color;
+  border-color: @borders;
+  color: @sidebar_fg_color;
+}
+
+/* Tooltips, toasts and the OSD */
+tooltip, tooltip.background {
+  background-color: @tooltip_bg_color;
+  border: 1px solid alpha(@tooltip_fg_color, 0.1);
+  border-radius: 6px;
+  color: @tooltip_fg_color;
+}
+toast, .toast { background-color: @osd_bg; border: 1px solid @osd_borders_color; border-radius: 10px; color: @osd_fg; }
+.osd { background-color: @osd_bg; border-color: @osd_borders_color; color: @osd_fg; }
+
+/* Scrollbars */
+scrollbar { background-color: @trough_color; }
+scrollbar > range > trough { background-color: @trough_color; border: none; }
+scrollbar > range > trough > slider {
+  background-color: alpha(@window_fg_color, 0.35);
+  border: 1px solid @scrollbar_outline_color;
+  border-radius: 10px;
+  min-height: 6px;
+  min-width: 6px;
+}
+scrollbar > range > trough > slider:hover { background-color: alpha(@window_fg_color, 0.5); }
+scrollbar > range > trough > slider:active { background-color: @accent_color; }
+
+/* Progress bars, level bars and scales */
+progressbar > trough, levelbar > trough, scale > trough {
+  background-color: @trough_color;
+  border: none;
+  border-radius: 6px;
+}
+progressbar > trough > progress, levelbar > trough > block.filled { background-color: @accent_bg_color; border-radius: 6px; }
+scale > trough > highlight { background-color: @accent_bg_color; }
+scale > trough > slider { background-color: @window_fg_color; border: 1px solid @borders; border-radius: 100%; }
+
+/* Switches, check boxes and radio buttons */
+switch { background-color: @trough_color; border: 1px solid @borders; }
+switch:checked { background-color: @accent_bg_color; border-color: transparent; }
+switch > slider { background-color: @window_fg_color; border: none; }
+switch:checked > slider { background-color: @accent_fg_color; }
+
+check, radio { background-color: @view_bg_color; border: 1px solid @outline_color; }
+check:checked, check:indeterminate, radio:checked {
+  background-color: @accent_bg_color;
+  border-color: transparent;
+  color: @accent_fg_color;
+}
+check:disabled, radio:disabled { background-color: @insensitive_bg_color; border-color: alpha(@outline_color, 0.5); }
+
+/* Notebooks, separators and banners */
+notebook > header { background-color: @notebook_bg; border-color: @borders; }
+notebook > header > tabs > tab { color: alpha(@notebook_fg, 0.7); }
+notebook > header > tabs > tab:hover, notebook > header > tabs > tab:checked { color: @notebook_fg; box-shadow: none; }
+separator { background-color: @borders; }
+banner > revealer > widget { background-color: @warning_bg_color; color: @warning_fg_color; }

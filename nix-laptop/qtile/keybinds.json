@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "source": "config.py",
+    "modifiers": {
+      "win": "mod4",
+      "alt": "mod1",
+      "shift": "Shift",
+      "control": "Control"
+    },
+    "keys": {
+      "special": {
+        "tab": "Tab",
+        "enter": "Return",
+        "backspace": "Backspace",
+        "space": "Space",
+        "escape": "Escape",
+        "delete": "Delete",
+        "home": "Home",
+        "num_lock": "Num_Lock",
+        "caps_lock": "Caps_Lock",
+        "-": "minus",
+        "=": "equal",
+        "/": "slash"
+      },
+      "audio": {
+        "audio_inc": "XF86AudioRaiseVolume",
+        "audio_dec": "XF86AudioLowerVolume",
+        "audio_mute": "XF86AudioMute",
+        "audio_play": "XF86AudioPlay",
+        "audio_stop": "XF86AudioStop",
+        "audio_next": "XF86AudioNext",
+        "audio_prev": "XF86AudioPrev"
+      },
+      "screen_brightness": {
+        "screen_bright_inc": "XF86MonBrightnessUp",
+        "screen_bright_dec": "XF86MonBrightnessDown"
+      },
+      "keyboard_brightness": {
+        "keyboard_bright_toggle": "XF86KbdLightOnOff",
+        "keyboard_bright_inc": "XF86KbdBrightnessUp",
+        "keyboard_bright_dec": "XF86KbdBrightnessDown"
+      },
+      "arrows": {
+        "left_arrow": "Left",
+        "right_arrow": "Right",
+        "up_arrow": "Up",
+        "down_arrow": "Down"
+      }
+    },
+    "mouse_buttons": {
+      "mouse_left_btn": "Button1",
+      "mouse_scroll_btn": "Button2",
+      "mouse_right_btn": "Button3",
+      "mouse_scroll_up": "Button4",
+      "mouse_scroll_down": "Button5"
+    }
+  },
+  "keyboard": {
+    "window_focus": [
+      {
+        "keys": ["win", "alt", "j"],
+        "description": "Move focus to left",
+        "command": "lazy.layout.left()"
+      },
+      {
+        "keys": ["win", "alt", "l"],
+        "description": "Move focus to right",
+        "command": "lazy.layout.right()"
+      },
+      {
+        "keys": ["win", "alt", "k"],
+        "description": "Move focus down",
+        "command": "lazy.layout.down()"
+      },
+      {
+        "keys": ["win", "alt", "i"],
+        "description": "Move focus up",
+        "command": "lazy.layout.up()"
+      },
+      {
+        "keys": ["win", "alt", "space"],
+        "description": "Move window focus to other window",
+        "command": "lazy.layout.next()"
+      }
+    ],
+    "window_movement": [
+      {
+        "keys": ["win", "shift", "j"],
+        "description": "Move window to the left",
+        "command": "lazy.layout.shuffle_left()"
+      },
+      {
+        "keys": ["win", "shift", "l"],
+        "description": "Move window to the right",
+        "command": "lazy.layout.shuffle_right()"
+      },
+      {
+        "keys": ["win", "shift", "k"],
+        "description": "Move window down",
+        "command": "lazy.layout.shuffle_down()"
+      },
+      {
+        "keys": ["win", "shift", "i"],
+        "description": "Move window up",
+        "command": "lazy.layout.shuffle_up()"
+      }
+    ],
+    "window_grow": [
+      {
+        "keys": ["win", "control", "j"],
+        "description": "Grow window to the left",
+        "command": "lazy.layout.grow_left()"
+      },
+      {
+        "keys": ["win", "control", "l"],
+        "description": "Grow window to the right",
+        "command": "lazy.layout.grow_right()"
+      },
+      {
+        "keys": ["win", "control", "k"],
+        "description": "Grow window down",
+        "command": "lazy.layout.grow_down()"
+      },
+      {
+        "keys": ["win", "control", "i"],
+        "description": "Grow window up",
+        "command": "lazy.layout.grow_up()"
+      }
+    ],
+    "layout_controls": [
+      {
+        "keys": ["win", "Tab"],
+        "description": "Toggle between layouts",
+        "command": "lazy.next_layout()"
+      },
+      {
+        "keys": ["win", "q"],
+        "description": "Kill focused window",
+        "command": "lazy.window.kill()"
+      },
+      {
+        "keys": ["win", "f"],
+        "description": "Toggle fullscreen on the focused window",
+        "command": "lazy.window.toggle_fullscreen()"
+      },
+      {
+        "keys": ["win", "t"],
+        "description": "Toggle floating on the focused window",
+        "command": "lazy.window.toggle_floating()"
+      },
+      {
+        "keys": ["win", "control", "r"],
+        "description": "Reload the config",
+        "command": "lazy.reload_config()"
+      },
+      {
+        "keys": ["win", "control", "q"],
+        "description": "Shutdown Qtile",
+        "command": "lazy.shutdown()"
+      }
+    ],
+    "bar_controls": [
+      {
+        "keys": ["win", "control", "-"],
+        "description": "Decrease bar size",
+        "command": "resize_bar(-1)"
+      },
+      {
+        "keys": ["win", "control", "="],
+        "description": "Increase bar size",
+        "command": "resize_bar(1)"
+      }
+    ],
+    "custom_controls": [
+      {
+        "keys": ["win", "Return"],
+        "description": "Open terminal",
+        "command": "lazy.spawn(\"kitty\")"
+      },
+      {
+        "keys": ["win", "space"],
+        "description": "Open Rofi app menu",
+        "command": "lazy.spawn(os.path.expanduser(\"~/.config/rofi/rofi.sh\") + \" -show drun\")"
+      },
+      {
+        "keys": ["win", "r"],
+        "description": "Spawn a command using a prompt widget",
+        "command": "lazy.spawncmd()"
+      },
+      {
+        "keys": ["alt", "Tab"],
+        "description": "Open Rofi window switcher (alt-tab)",
+        "command": "lazy.spawn(os.path.expanduser(\"~/.config/rofi/rofi.sh\") + \" -show window\")"
+      },
+      {
+        "keys": ["win", "l"],
+        "description": "Open Rofi power menu",
+        "command": "lazy.spawn(os.path.expanduser(\"~/.config/rofi/rofi-power-menu.sh\"))"
+      },
+      {
+        "keys": ["win", "e"],
+        "description": "Open file manager",
+        "command": "lazy.spawn(\"thunar\")"
+      },
+      {
+        "keys": ["win", "shift", "s"],
+        "description": "Take region screenshot",
+        "command": "lazy.spawn(\"flameshot gui\")"
+      },
+      {
+        "keys": ["XF86AudioRaiseVolume"],
+        "description": "Increase volume by +1%",
+        "command": "pamixer(\"-i\", \"1\")"
+      },
+      {
+        "keys": ["XF86AudioLowerVolume"],
+        "description": "Decrease volume by -1%",
+        "command": "pamixer(\"-d\", \"1\")"
+      },
+      {
+        "keys": ["XF86AudioMute"],
+        "description": "Toggle audio mute",
+        "command": "pamixer(\"-t\")"
+      },
+      {
+       	"keys": ["XF86MonBrightnessUp"],
+       	"description": "Increase Brightness by 10%",
+       	"command": "lazy.spawn(\"brightnessctl s +10%\")"
+      },
+      {
+      	"keys": ["XF86MonBrightnessDown"],
+      	"description": "Decrease Brightness by 10%",
+      	"command": "lazy.spawn(\"brightnessctl s 10%-\")"
+      }
+    ],
+    "help": [
+      {
+        "keys": ["win", "/"],
+        "description": "Show this keybinds cheat sheet",
+        "command": "lazy.spawn(\"python \" + os.path.expanduser(\"~/.config/rofi/keybinds-menu.py\"))"
+      }
+    ]
+  },
+  "mouse": [
+    {
+      "modifiers": ["win"],
+      "button": "Button1",
+      "description": "Drag floating layouts: move window",
+      "command": "lazy.window.set_position_floating()",
+      "start": "lazy.window.get_position()",
+      "type": "drag"
+    },
+    {
+      "modifiers": ["win"],
+      "button": "Button3",
+      "description": "Drag floating layouts: resize window",
+      "command": "lazy.window.set_size_floating()",
+      "start": "lazy.window.get_size()",
+      "type": "drag"
+    },
+    {
+      "modifiers": ["win"],
+      "button": "Button2",
+      "description": "Bring window to front",
+      "command": "lazy.window.bring_to_front()",
+      "type": "click"
+    }
+  ],
+  "widget_mouse_callbacks": [
+    {
+      "widget": "audio_widget",
+      "widget_type": "GenPollText",
+      "callbacks": {
+        "Button1": {
+          "description": "Toggle audio mute",
+          "command": "pamixer(\"-t\")"
+        },
+        "Button3": {
+          "description": "Open PulseAudio volume control",
+          "command": "lazy.spawn(\"pavucontrol\")"
+        },
+        "Button4": {
+          "description": "Increase volume by +1%",
+          "command": "pamixer(\"-i\", \"1\")"
+        },
+        "Button5": {
+          "description": "Decrease volume by -1%",
+          "command": "pamixer(\"-d\", \"1\")"
+        }
+      }
+    },
+    {
+      "widget": "power_btn",
+      "widget_type": "widget.TextBox",
+      "callbacks": {
+        "Button1": {
+          "description": "Open Rofi power menu",
+          "command": "lazy.spawn(os.path.expanduser(\"~/.config/rofi/rofi-power-menu.sh\"))"
+        }
+      }
+    }
+  ]
+}
