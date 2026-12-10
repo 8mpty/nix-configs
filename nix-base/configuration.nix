@@ -33,6 +33,8 @@ in
   networking.firewall.allowedTCPPorts = [ 22 80 443 ];
   #networking.firewall.allowedUDPPorts = [ { from = 4000; to = 4007; } { from = 8010; to = 8320; } ];
 
+  # hardware.bluetooth.enable = true;
+
   time.timeZone = timezone;
   i18n.defaultLocale = locale;
 
@@ -44,8 +46,9 @@ in
   services.flatpak.enable = true;
 
   programs = {
-  	# virt-manager.enable = true;
+  	virt-manager.enable = true;
   	git.enable = true;
+  	nix-ld.enable = true;
   };
   
   users.users.${username} = {

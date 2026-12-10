@@ -35,11 +35,17 @@ in
 	};
 
 	home.packages = with pkgs;[
-		vscode
+		(vscode.overrideAttrs (old: {
+	        postPatch = builtins.replaceStrings
+	            [ "resources/app/node_modules/@vscode/ripgrep/bin/rg" ]
+	            [ "resources/app/node_modules/@vscode/ripgrep-universal/bin/linux-x64/rg" ]
+	            old.postPatch;
+	    }))
 		android-tools
 		github-desktop
 		mullvad-vpn
 		mousepad
+		gh
 		# obs-studio
 	];
 }
